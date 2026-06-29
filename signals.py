@@ -1,12 +1,16 @@
 """Detection signals for Provenance Guard.
 
-Signal 1 (this milestone): LLM classification via Groq. Captures holistic
-semantic and stylistic coherence (planning.md §1, Signal A).
+Signal 1: LLM classification via Groq. Captures holistic semantic and stylistic
+coherence (planning.md §1, Signal 1).
 
-Signal 2 (stylometry) arrives in Milestone 4.
+Signal 2: stylometric heuristics in pure Python. Captures structural statistical
+properties (planning.md §1, Signal 2). Genuinely independent of Signal 1: one is
+semantic, one is structural.
 """
 
 import json
+import re
+import statistics
 
 from groq import Groq
 
@@ -83,3 +87,131 @@ def signal_llm(text):
             "rationale": f"LLM unavailable: {exc}",
             "available": False,
         }
+
+
+# ---------------------------------------------------------------------------
+# Signal 2: Stylometric heuristics (pure Python, no network)
+# ---------------------------------------------------------------------------
+
+_WORD_RE = re.compile(r"[A-Za-z']+")
+_SENT_SPLIT_RE = re.compile(r"[.!?]+|\n+")
+_ALLCAPS_RE = re.compile(r"\b[A-Z]{2,}\b")
+
+
+def _linmap(x, lo, hi):
+    """Map x onto [0,1] as it moves from lo to hi (clamped). Handles lo>hi."""
+    if hi == lo:
+        return 0.0
+    t = (x - lo) / (hi - lo)
+    return max(0.0, min(1.0, t))
+
+
+def _sentences(text):
+    return [s.strip() for s in _SENT_SPLIT_RE.split(text) if s.strip()]
+
+
+def _metric_sentence_length_cv(text):
+    """AI-likeness from sentence-length uniformity.
+
+    Returns (ai_likeness, raw_cv). Low coefficient of variation (uniform pacing)
+    reads AI; high CV (bursty) reads human.
+    """
+    sents = _sentences(text)
+    counts = [len(_WORD_RE.findall(s)) for s in sents]
+    counts = [c for c in counts if c > 0]
+    if len(counts) < 2:
+        return 0.5, None  # not enough sentences to judge rhythm
+    mean = statistics.mean(counts)
+    if mean == 0:
+        return 0.5, None
+    cv = statistics.pstdev(counts) / mean
+    # AI when cv low: ai-likeness = 1 at CV_AI_ANCHOR, 0 at CV_HUMAN_ANCHOR.
+    ai = 1.0 - _linmap(cv, config.CV_AI_ANCHOR, config.CV_HUMAN_ANCHOR)
+    return ai, round(cv, 4)
+
+
+def _metric_type_token_ratio(text):
+    """AI-likeness from vocabulary diversity (moving-average TTR).
+
+    Returns (ai_likeness, raw_ttr). Tent centered on the AI-typical mid-band.
+    """
+    words = [w.lower() for w in _WORD_RE.findall(text)]
+    if len(words) < 2:
+        return 0.5, None
+    window = 25
+    if len(words) <= window:
+        ttr = len(set(words)) / len(words)
+    else:
+        ratios = []
+        for i in range(len(words) - window + 1):
+            chunk = words[i:i + window]
+            ratios.append(len(set(chunk)) / window)
+        ttr = statistics.mean(ratios)
+    # Tent: peak (AI-like) at TTR_AI_CENTER, falling to 0 at +/- TTR_TENT_WIDTH.
+    ai = 1.0 - min(1.0, abs(ttr - config.TTR_AI_CENTER) / config.TTR_TENT_WIDTH)
+    return ai, round(ttr, 4)
+
+
+def _metric_punctuation(text):
+    """AI-likeness from informal-punctuation scarcity.
+
+    Returns (ai_likeness, raw_rate). Counts casual markers humans use and AI
+    tends to avoid: '!', '?', '...', ALLCAPS words, standalone lowercase 'i',
+    and contractions. Rate is per 100 words; high rate reads human.
+    """
+    words = _WORD_RE.findall(text)
+    n = len(words)
+    if n == 0:
+        return 0.5, None
+    informal = 0
+    informal += text.count("!")
+    informal += text.count("?")
+    informal += text.count("...") + text.count("…")
+    informal += len(_ALLCAPS_RE.findall(text))
+    informal += len(re.findall(r"(?<![A-Za-z])i(?![A-Za-z'])", text))  # bare lowercase 'i'
+    informal += sum(1 for w in words if "'" in w)                       # contractions
+    rate = informal / n * 100.0
+    human = _linmap(rate, 0.0, config.PUNCT_HUMAN_RATE)
+    ai = 1.0 - human
+    return ai, round(rate, 3)
+
+
+def signal_style(text):
+    """Run pure-Python stylometry on ``text`` (planning.md §1, Signal 2).
+
+    Returns::
+
+        {
+          "p_ai": float in [0,1],          # weighted avg of sub-metric AI-likeness
+          "available": True,
+          "word_count": int,
+          "metrics": {<name>: {"ai_likeness": float, "raw": <value>}, ...},
+        }
+
+    Always available (no network); never raises on ordinary input.
+    """
+    word_count = len(_WORD_RE.findall(text))
+
+    cv_ai, cv_raw = _metric_sentence_length_cv(text)
+    ttr_ai, ttr_raw = _metric_type_token_ratio(text)
+    punct_ai, punct_raw = _metric_punctuation(text)
+
+    metrics = {
+        "sentence_length_cv": {"ai_likeness": round(cv_ai, 4), "raw": cv_raw},
+        "type_token_ratio": {"ai_likeness": round(ttr_ai, 4), "raw": ttr_raw},
+        "punctuation": {"ai_likeness": round(punct_ai, 4), "raw": punct_raw},
+    }
+
+    w = config.STYLE_METRIC_WEIGHTS
+    p_ai = (
+        cv_ai * w["sentence_length_cv"]
+        + punct_ai * w["punctuation"]
+        + ttr_ai * w["type_token_ratio"]
+    ) / sum(w.values())
+
+    return {
+        "p_ai": round(p_ai, 4),
+        "available": True,
+        "word_count": word_count,
+        "metrics": metrics,
+    }

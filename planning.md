@@ -16,7 +16,7 @@ The pipeline combines **two genuinely independent signals** (one semantic, one
 structural), so that agreement between them is informative and disagreement surfaces as
 uncertainty rather than false confidence.
 
-### Signal A — LLM classification (Groq)
+### Signal 1 — LLM classification (Groq)
 - **What it measures:** holistic semantic and stylistic coherence. We prompt a Groq-hosted
   model to judge whether the passage reads as human- or AI-generated and to return a
   calibrated probability plus a one-line rationale.
@@ -29,7 +29,7 @@ uncertainty rather than false confidence.
   marked `unavailable`; the pipeline falls back to stylometry alone and records reduced
   confidence + the degradation in the audit log (never a hard 500 for a transient API issue).
 
-### Signal B — Stylometric heuristics (pure Python, no network)
+### Signal 2 — Stylometric heuristics (pure Python, no network)
 Measurable statistical properties that differ between human and AI prose. AI text tends to
 be **uniform and evenly distributed**; human writing is **burstier and more variable**.
 Each sub-metric is normalized to a `[0,1]` "AI-likeness" contribution, then averaged into
