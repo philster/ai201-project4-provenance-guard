@@ -1,8 +1,8 @@
 """Detection pipeline orchestration (planning.md Architecture, Flow 1).
 
 Combines Signal 1 (LLM) and Signal 2 (stylometry) into a single calibrated
-confidence score, then maps it to an attribution band. The transparency label
-(three variants) is implemented in Milestone 5.
+confidence score, then maps it to an attribution band and one of the three
+transparency-label variants (planning.md §3).
 """
 
 import config
@@ -17,12 +17,50 @@ def attribution_from_p_ai(p_ai):
     return config.ATTR_UNCERTAIN
 
 
-def placeholder_label(attribution):
-    """Stand-in label until Milestone 5 implements the three real variants."""
+def select_label(p_ai, confidence):
+    """Map a scored decision to one of the three transparency-label variants.
+
+    Returns ``{"variant", "title", "body"}`` with ``{confidence_pct}`` interpolated
+    (planning.md §3). The variant is chosen by the same p_ai bands as the
+    attribution, so the label text always changes with the score: a likely-AI
+    result, a likely-human result, and an uncertain result each read differently.
+    """
+    pct = round(confidence * 100)
+    attribution = attribution_from_p_ai(p_ai)
+
+    if attribution == config.ATTR_AI:
+        return {
+            "variant": "high-confidence AI",
+            "title": "🤖 Likely AI-generated",
+            "body": (
+                "Our analysis indicates this content was most likely produced by an "
+                f"AI system. Confidence: High ({pct}%). Both our writing-style "
+                "analysis and our language model reviewer agreed. This is an "
+                "automated estimate, not a certainty. The creator can contest it."
+            ),
+        }
+
+    if attribution == config.ATTR_HUMAN:
+        return {
+            "variant": "high-confidence human",
+            "title": "✍️ Likely human-written",
+            "body": (
+                "Our analysis indicates this content was most likely written by a "
+                f"person. Confidence: High ({pct}%). The writing shows the natural "
+                "variation we associate with human authorship. This is an automated "
+                "estimate, not a certainty."
+            ),
+        }
+
     return {
-        "variant": "placeholder",
-        "title": f"[placeholder] {attribution}",
-        "body": "Transparency label text is implemented in Milestone 5.",
+        "variant": "uncertain",
+        "title": "❓ Uncertain attribution",
+        "body": (
+            "We could not confidently determine whether this content is "
+            f"AI-generated or human-written. Confidence: Low ({pct}%). Our signals "
+            "disagreed or the text was too short or too stylized to call. Treat the "
+            "result with caution; no attribution claim is being made."
+        ),
     }
 
 

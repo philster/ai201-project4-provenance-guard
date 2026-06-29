@@ -1,0 +1,975 @@
+[
+  {
+    "record_type": "decision",
+    "content_id": "f11d213e-a331-42fb-9ddd-bb99385dd605",
+    "creator_id": "author-ai",
+    "timestamp": "2026-06-29T09:43:59.101761+00:00",
+    "attribution": "likely_ai",
+    "p_ai": 0.8339,
+    "confidence": 0.6678,
+    "label_variant": "high-confidence AI",
+    "llm_score": 0.9,
+    "style_score": 0.7831,
+    "blend": 0.8591,
+    "disagreement": 0.1169,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [],
+    "llm_available": true,
+    "llm_rationale": "The text exhibits overly formal and generic language typical of AI-generated content.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.8482,
+        "raw": 0.2259
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.0089,
+        "raw": 0.9975
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 56,
+    "status": "under_review",
+    "appealed": true,
+    "text_excerpt": "Artificial intelligence has fundamentally transformed numerous industries in recent years. By leveraging sophisticated algorithms and vast datasets, organizations can now optimize their operations wit"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "996387de-85ce-443c-b313-6f404267ad77",
+    "creator_id": "author-human",
+    "timestamp": "2026-06-29T09:43:59.612890+00:00",
+    "attribution": "likely_human",
+    "p_ai": 0.2873,
+    "confidence": 0.4254,
+    "label_variant": "high-confidence human",
+    "llm_score": 0.2,
+    "style_score": 0.3772,
+    "blend": 0.262,
+    "disagreement": 0.1772,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [],
+    "llm_available": true,
+    "llm_rationale": "The text's conversational tone and inclusion of personal, relatable anecdotes suggest human authorship.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.7204,
+        "raw": 0.2898
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.3536,
+        "raw": 0.901
+      },
+      "punctuation": {
+        "ai_likeness": 0.0,
+        "raw": 7.812
+      }
+    },
+    "word_count": 64,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "ok so yesterday i went to the beach with my sister and honestly?? it was kind of a disaster lol. we forgot the sunscreen, the dog ate half a sandwich, and i stepped on a crab. but you know what, id do"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "f9f3e4f1-fdd0-48f4-a245-6fe72c1ac0f3",
+    "creator_id": "author-unc",
+    "timestamp": "2026-06-29T09:43:59.987288+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.6259,
+    "confidence": 0.2518,
+    "label_variant": "uncertain",
+    "llm_score": 0.8,
+    "style_score": 0.8987,
+    "blend": 0.8345,
+    "disagreement": 0.0987,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "The text has a sterile and overly formal tone typical of AI-generated content.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 1.0,
+        "raw": 0.0909
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.3247,
+        "raw": 0.9091
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 11,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "The committee reviewed the proposal carefully. It was approved after discussion."
+  },
+  {
+    "record_type": "appeal",
+    "appeal_id": "c17a3a48-b7f9-4978-a8dc-0a37093c5e6b",
+    "content_id": "f11d213e-a331-42fb-9ddd-bb99385dd605",
+    "creator_id": "author-ai",
+    "timestamp": "2026-06-29T09:44:00.337627+00:00",
+    "status": "under_review",
+    "appeal_reasoning": "I wrote this myself from personal experience. I am a non-native English speaker and my writing style may appear more formal than typical.",
+    "original_decision": {
+      "attribution": "likely_ai",
+      "p_ai": 0.8339,
+      "confidence": 0.6678,
+      "label_variant": "high-confidence AI",
+      "llm_score": 0.9,
+      "style_score": 0.7831,
+      "timestamp": "2026-06-29T09:43:59.101761+00:00",
+      "text_excerpt": "Artificial intelligence has fundamentally transformed numerous industries in recent years. By leveraging sophisticated algorithms and vast datasets, organizations can now optimize their operations wit"
+    }
+  },
+  {
+    "record_type": "decision",
+    "content_id": "aa713acf-312a-4ce7-8373-3381e5592307",
+    "creator_id": "demo-user",
+    "timestamp": "2026-06-29T10:16:53.423440+00:00",
+    "attribution": "likely_ai",
+    "p_ai": 0.8449,
+    "confidence": 0.6897,
+    "label_variant": "high-confidence AI",
+    "llm_score": 0.9,
+    "style_score": 0.8032,
+    "blend": 0.8661,
+    "disagreement": 0.0968,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [],
+    "llm_available": true,
+    "llm_rationale": "The text exhibits overly formal and generic language typical of AI-generated content.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.8959,
+        "raw": 0.202
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.0,
+        "raw": 1.0
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 42,
+    "status": "under_review",
+    "appealed": true,
+    "text_excerpt": "Artificial intelligence has fundamentally transformed numerous industries in recent years. By leveraging sophisticated algorithms and vast datasets, organizations can now optimize their operations wit"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "1a38c14b-a2c6-4d41-881f-eccf59a8b70b",
+    "creator_id": "demo-user",
+    "timestamp": "2026-06-29T10:17:06.531656+00:00",
+    "attribution": "likely_human",
+    "p_ai": 0.2645,
+    "confidence": 0.471,
+    "label_variant": "high-confidence human",
+    "llm_score": 0.2,
+    "style_score": 0.3282,
+    "blend": 0.2449,
+    "disagreement": 0.1282,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [],
+    "llm_available": true,
+    "llm_rationale": "The text's conversational tone and inclusion of personal, relatable anecdotes suggest human authorship.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5981,
+        "raw": 0.351
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.3941,
+        "raw": 0.8897
+      },
+      "punctuation": {
+        "ai_likeness": 0.0,
+        "raw": 7.547
+      }
+    },
+    "word_count": 53,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "ok so yesterday i went to the beach with my sister and honestly?? it was kind of a disaster lol. we forgot the sunscreen, the dog ate half a sandwich, and i stepped on a crab. but you know what, id do"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "abca311b-204a-49b7-81b8-46203adf19ee",
+    "creator_id": "demo-user",
+    "timestamp": "2026-06-29T10:17:18.576670+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.6259,
+    "confidence": 0.2518,
+    "label_variant": "uncertain",
+    "llm_score": 0.8,
+    "style_score": 0.8987,
+    "blend": 0.8345,
+    "disagreement": 0.0987,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "The text is too concise and lacks human-like variability in sentence structure.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 1.0,
+        "raw": 0.0909
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.3247,
+        "raw": 0.9091
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 11,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "The committee reviewed the proposal carefully. It was approved after discussion."
+  },
+  {
+    "record_type": "appeal",
+    "appeal_id": "96163031-806a-46ab-a76e-9b442b5a6518",
+    "content_id": "aa713acf-312a-4ce7-8373-3381e5592307",
+    "creator_id": "demo-user",
+    "timestamp": "2026-06-29T10:17:32.307855+00:00",
+    "status": "under_review",
+    "appeal_reasoning": "I wrote this myself. I am a non-native English speaker and my academic writing style tends to be formal.",
+    "original_decision": {
+      "attribution": "likely_ai",
+      "p_ai": 0.8449,
+      "confidence": 0.6897,
+      "label_variant": "high-confidence AI",
+      "llm_score": 0.9,
+      "style_score": 0.8032,
+      "timestamp": "2026-06-29T10:16:53.423440+00:00",
+      "text_excerpt": "Artificial intelligence has fundamentally transformed numerous industries in recent years. By leveraging sophisticated algorithms and vast datasets, organizations can now optimize their operations wit"
+    }
+  },
+  {
+    "record_type": "decision",
+    "content_id": "0f7f3b1b-0529-40e3-bed1-ba0d33e8403a",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:50.420828+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.58,
+    "confidence": 0.16,
+    "label_variant": "uncertain",
+    "llm_score": 0.7,
+    "style_score": 0.7,
+    "blend": 0.7,
+    "disagreement": 0.0,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Lack of context and brevity suggests AI generation.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "a2c66fb8-83a9-4f56-a985-b087f0b92bf8",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:50.859932+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.58,
+    "confidence": 0.16,
+    "label_variant": "uncertain",
+    "llm_score": 0.7,
+    "style_score": 0.7,
+    "blend": 0.7,
+    "disagreement": 0.0,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Lack of context and brevity suggests AI generation.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "02e66279-745f-4f0e-b465-c99f4cfa45e0",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:51.187854+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.5996,
+    "confidence": 0.1993,
+    "label_variant": "uncertain",
+    "llm_score": 0.8,
+    "style_score": 0.7,
+    "blend": 0.765,
+    "disagreement": 0.1,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Input is too brief to exhibit distinctive human-like nuances.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "d44a30f7-e57e-47e1-b05b-3027098e97b7",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:51.672958+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.58,
+    "confidence": 0.16,
+    "label_variant": "uncertain",
+    "llm_score": 0.7,
+    "style_score": 0.7,
+    "blend": 0.7,
+    "disagreement": 0.0,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Lack of context and brevity suggests AI generation.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "de4d061a-159b-4f99-87eb-3435369d3c7f",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:52.184244+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.5996,
+    "confidence": 0.1993,
+    "label_variant": "uncertain",
+    "llm_score": 0.8,
+    "style_score": 0.7,
+    "blend": 0.765,
+    "disagreement": 0.1,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Input is too brief to exhibit distinctive human-like characteristics.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "0bb69eae-310f-44d7-a96a-2ee075f371fc",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:52.642290+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.5996,
+    "confidence": 0.1993,
+    "label_variant": "uncertain",
+    "llm_score": 0.8,
+    "style_score": 0.7,
+    "blend": 0.765,
+    "disagreement": 0.1,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Input is too brief to exhibit distinctive human-like nuances.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "f8ee54ff-b210-4753-86f4-e33e4eaf71e4",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:52.995318+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.58,
+    "confidence": 0.16,
+    "label_variant": "uncertain",
+    "llm_score": 0.7,
+    "style_score": 0.7,
+    "blend": 0.7,
+    "disagreement": 0.0,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Lack of context and brevity suggests AI generation.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "66fa3bc3-2af2-447e-a4df-33f123082479",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:53.427883+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.5996,
+    "confidence": 0.1993,
+    "label_variant": "uncertain",
+    "llm_score": 0.8,
+    "style_score": 0.7,
+    "blend": 0.765,
+    "disagreement": 0.1,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Input is too brief to exhibit distinctive human-like nuances.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "259be363-f21f-4470-87ce-ceb123ae8978",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:53.875902+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.5996,
+    "confidence": 0.1993,
+    "label_variant": "uncertain",
+    "llm_score": 0.8,
+    "style_score": 0.7,
+    "blend": 0.765,
+    "disagreement": 0.1,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Input is too brief to exhibit distinctive human-like nuances.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "8548fbbd-0df6-45b1-82e1-dd7065121aa1",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:54.376207+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.58,
+    "confidence": 0.16,
+    "label_variant": "uncertain",
+    "llm_score": 0.7,
+    "style_score": 0.7,
+    "blend": 0.7,
+    "disagreement": 0.0,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Lack of context and brevity suggests AI generation.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "3f4a73dd-d5aa-4777-9cb4-f5cad0d325d6",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:17:54.855483+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.5996,
+    "confidence": 0.1993,
+    "label_variant": "uncertain",
+    "llm_score": 0.8,
+    "style_score": 0.7,
+    "blend": 0.765,
+    "disagreement": 0.1,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "Input is too brief to exhibit distinctive human-like characteristics.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 1,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "test"
+  },
+  {
+    "record_type": "decision",
+    "content_id": "e98d52c4-5d28-4d59-b5ec-a5431007f5ba",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:18:25.616706+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.6043,
+    "confidence": 0.2085,
+    "label_variant": "uncertain",
+    "llm_score": 0.92,
+    "style_score": 0.625,
+    "blend": 0.8168,
+    "disagreement": 0.295,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "The text lacks distinct human-like characteristics and exhibits overly formal language.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.0,
+        "raw": 1.0
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 6,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "Rate limit probe text for demo."
+  },
+  {
+    "record_type": "decision",
+    "content_id": "aab29e43-952e-48d8-bd26-a8b0d40bd388",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:18:26.100977+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.6043,
+    "confidence": 0.2085,
+    "label_variant": "uncertain",
+    "llm_score": 0.92,
+    "style_score": 0.625,
+    "blend": 0.8168,
+    "disagreement": 0.295,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "The text lacks distinct personal style and contains overly formal language.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.0,
+        "raw": 1.0
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 6,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "Rate limit probe text for demo."
+  },
+  {
+    "record_type": "decision",
+    "content_id": "85f2e599-095c-4627-adcf-605f44ce77cc",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:18:26.563636+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.6043,
+    "confidence": 0.2085,
+    "label_variant": "uncertain",
+    "llm_score": 0.92,
+    "style_score": 0.625,
+    "blend": 0.8168,
+    "disagreement": 0.295,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "The text lacks distinctiveness and contains overly generic phrases.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.0,
+        "raw": 1.0
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 6,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "Rate limit probe text for demo."
+  },
+  {
+    "record_type": "decision",
+    "content_id": "b16892ce-e9cc-4be0-8aa0-089dceee8f55",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:18:26.918677+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.6043,
+    "confidence": 0.2085,
+    "label_variant": "uncertain",
+    "llm_score": 0.92,
+    "style_score": 0.625,
+    "blend": 0.8168,
+    "disagreement": 0.295,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "The text lacks distinctive human-like characteristics and exhibits overly polished language.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.0,
+        "raw": 1.0
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 6,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "Rate limit probe text for demo."
+  },
+  {
+    "record_type": "decision",
+    "content_id": "bc5c6d4e-ca3c-4bf1-8dda-52a20c497ed5",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:18:27.403241+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.6043,
+    "confidence": 0.2085,
+    "label_variant": "uncertain",
+    "llm_score": 0.92,
+    "style_score": 0.625,
+    "blend": 0.8168,
+    "disagreement": 0.295,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "The text lacks distinctiveness and contains overly generic phrases.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.0,
+        "raw": 1.0
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 6,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "Rate limit probe text for demo."
+  },
+  {
+    "record_type": "decision",
+    "content_id": "e92f1ea6-3fc6-4836-9cd6-2990351dc2b5",
+    "creator_id": "rl-demo",
+    "timestamp": "2026-06-29T10:18:27.848555+00:00",
+    "attribution": "uncertain",
+    "p_ai": 0.6043,
+    "confidence": 0.2085,
+    "label_variant": "uncertain",
+    "llm_score": 0.92,
+    "style_score": 0.625,
+    "blend": 0.8168,
+    "disagreement": 0.295,
+    "weights": {
+      "llm": 0.65,
+      "style": 0.35
+    },
+    "scoring_notes": [
+      "short_text_gated"
+    ],
+    "llm_available": true,
+    "llm_rationale": "The text lacks distinctiveness and contains overly generic phrases.",
+    "style_metrics": {
+      "sentence_length_cv": {
+        "ai_likeness": 0.5,
+        "raw": null
+      },
+      "type_token_ratio": {
+        "ai_likeness": 0.0,
+        "raw": 1.0
+      },
+      "punctuation": {
+        "ai_likeness": 1.0,
+        "raw": 0.0
+      }
+    },
+    "word_count": 6,
+    "status": "classified",
+    "appealed": false,
+    "text_excerpt": "Rate limit probe text for demo."
+  }
+]

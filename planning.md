@@ -140,29 +140,27 @@ verbatim plus a typed description of each.
 - **Who can appeal:** the content creator (the submitter). Identified by the
   `content_id` returned at submission time; an appeal references that id. (No auth system in
   scope; appeals are tied to the content id, which acts as the claim ticket.)
-- **What they provide:** `content_id` + free-text `reasoning` (their argument for why the
-  classification is wrong, e.g. "this is my original poem"). Optional `claimed_label`
-  (`human` / `ai`).
+- **What they provide:** `content_id` + free-text `creator_reasoning` (their argument for why
+  the classification is wrong, e.g. "this is my original poem").
 - **What the system does on receipt:**
   1. Validates the `content_id` exists.
   2. Sets the content's `status` from `classified` → **`under_review`**.
   3. Appends an `appeal` record to the audit log linked to the original decision, capturing:
-     `content_id`, `reasoning`, `claimed_label`, `timestamp`, and a snapshot of the original
+     `content_id`, `creator_reasoning`, `timestamp`, and a snapshot of the original
      `{p_ai, confidence, label, signals}`.
   4. Returns confirmation with the new status. **No automated re-classification** (out of scope).
-- **What a reviewer sees** (`GET /appeals` queue): one row per appeal showing the original
-  text excerpt, the original decision (`p_ai`, confidence, label, per-signal breakdown), the
-  creator's reasoning, the claimed label, the submission + appeal timestamps, and current
-  status. Enough context to make a manual human judgment without leaving the queue.
+
+The appeal record snapshots the original decision (`p_ai`, confidence, label, per-signal
+breakdown, excerpt) alongside the creator's reasoning, so a human reviewer reading the audit
+log has full context. A dedicated reviewer-queue endpoint is out of scope.
 
 ### Endpoints (planned)
 | Method | Path | Purpose |
 |---|---|---|
 | `POST` | `/submit` | Submit content → run pipeline → return result + label (rate-limited) |
 | `POST` | `/appeal` | File an appeal against a `content_id` |
-| `GET` | `/appeals` | Reviewer queue of open appeals |
 | `GET` | `/log` | Structured audit log (≥3 entries visible) |
-| `GET` | `/health` | Liveness + whether the LLM signal is currently reachable |
+| `GET` | `/health` | Liveness probe |
 
 ---
 
@@ -204,10 +202,10 @@ Specific scenarios this system will handle poorly, and the mitigation:
 ## Cross-cutting requirements
 
 - **Rate limiting** (flask-limiter): default planned limit **10 requests/minute per IP** on
-  `/submit` (LLM calls are the expensive, abusable path), with a looser global default for
-  read endpoints. Final values + reasoning documented in README. Rationale: 10/min is
-  generous for a human creator submitting pieces one at a time, but throttles scripted abuse
-  and bounds Groq API cost.
+  `/submit` only (LLM calls are the expensive, abusable path).
+  Final values + reasoning documented in README. Rationale: 10/min is generous for a human
+  creator submitting pieces one at a time, but throttles scripted abuse and bounds Groq API
+  cost.
 - **Audit log:** append-only structured records. Every decision logs
   `{id, timestamp, text_excerpt, p_ai, confidence, label_variant, signals:{llm, style:{raw
   metrics}}, weights, status}`; every appeal logs its own record linked by `content_id`.
@@ -266,7 +264,7 @@ Specific scenarios this system will handle poorly, and the mitigation:
 ### Flow 2 — Appeal (`POST /appeal`)
 
 ```
-   ┌──────────┐   {content_id, reasoning, claimed_label?}   ┌─────────────────────┐
+   ┌──────────┐   {content_id, creator_reasoning}           ┌─────────────────────┐
    │  Client  │  ─────────────────────────────────────────► │  Flask /appeal      │
    │ (creator)│                                             │  validate content_id│
    │          │  ◄───────────────────────────────────────── │                     │
@@ -287,8 +285,6 @@ Specific scenarios this system will handle poorly, and the mitigation:
                                                              │ ack
                                                              ▼
                                             response returned to Client (top)
-
-   (later) reviewer:  GET /appeals ──► Audit Log ──► open appeals + original-decision context
 ```
 
 **Narrative.** On **submission**, raw text is POSTed to `/submit`; the pipeline runs the two
@@ -296,7 +292,7 @@ independent signals (Groq LLM classification and pure-Python stylometry), blends
 probabilities into a single calibrated `p_ai` + `confidence` (pulling toward 0.5 when the
 signals disagree), selects one of three transparency-label variants, writes a full decision
 record to the append-only JSON audit log, and returns the result + label to the caller. On
-**appeal**, the creator POSTs their `content_id` and reasoning to `/appeal`; the system flips
+**appeal**, the creator POSTs their `content_id` and `creator_reasoning` to `/appeal`; the system flips
 that content's status to `under_review`, appends a linked appeal record (with a snapshot of
 the original decision) to the same JSON audit log, and returns confirmation; no
 re-classification is performed.
@@ -342,16 +338,15 @@ moving on. Each milestone builds on the verified artifact of the previous one.
 
 ### Milestone 5 — Production layer (labels, appeals, rate limit, audit log)
 - **Spec provided:** §3 *Transparency label design* (the three verbatim variants + bands) +
-  §4 *Appeals workflow* (who/what/status change/reviewer queue + endpoint table) +
+  §4 *Appeals workflow* (who/what/status change + endpoint table) +
   §Cross-cutting (rate limit, audit log schema) + the §Architecture *Flow 2* diagram/narrative.
 - **Ask it to generate:**
   - `select_label(p_ai, confidence) -> {"title", "body", "variant"}` mapping the §2 bands to the
     three §3 variants with `{confidence_pct}` interpolated.
   - The append-only JSON audit-log writer (decision + appeal records per the §Cross-cutting
-    schema) and the `/log`, `/appeal`, `/appeals` endpoints.
+    schema) and the `/log`, `/appeal` endpoints.
   - Flask-Limiter applied to `/submit` at 10 req/min/IP.
 - **Verify:** craft inputs that land in each band and confirm all **three label variants are
   reachable**; file an appeal against a real `content_id` and confirm status flips
-  `classified → under_review`, an appeal record is appended linked to the original decision, and
-  it surfaces in `GET /appeals`. Confirm `GET /log` shows ≥3 structured entries and that
-  exceeding 10 req/min returns HTTP 429.
+  `classified → under_review` and an appeal record is appended linked to the original decision.
+  Confirm `GET /log` shows ≥3 structured entries and that exceeding 10 req/min returns HTTP 429.

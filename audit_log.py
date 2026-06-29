@@ -40,3 +40,44 @@ def read_all():
         _ensure_store()
         with open(config.AUDIT_LOG_PATH, "r", encoding="utf-8") as fh:
             return json.load(fh)
+
+
+def latest_decision(content_id):
+    """Return the most recent decision (submission) record for ``content_id``.
+
+    Decision records are the ones written by /submit; appeal records are skipped.
+    Returns the record dict, or None if no submission exists for that id.
+    """
+    with _lock:
+        _ensure_store()
+        with open(config.AUDIT_LOG_PATH, "r", encoding="utf-8") as fh:
+            log = json.load(fh)
+    for rec in reversed(log):
+        if rec.get("content_id") == content_id and rec.get("record_type") == "decision":
+            return rec
+    return None
+
+
+def record_appeal(content_id, appeal):
+    """Atomically file an appeal against ``content_id`` (planning.md §4, Flow 2).
+
+    Under a single lock: flips every matching decision record's status from
+    ``classified`` to ``under_review`` and appends ``appeal`` to the log. Returns
+    True if a matching decision existed (and was updated), False otherwise.
+    """
+    with _lock:
+        _ensure_store()
+        with open(config.AUDIT_LOG_PATH, "r", encoding="utf-8") as fh:
+            log = json.load(fh)
+        matched = False
+        for rec in log:
+            if rec.get("content_id") == content_id and rec.get("record_type") == "decision":
+                rec["status"] = "under_review"
+                rec["appealed"] = True
+                matched = True
+        if not matched:
+            return False
+        log.append(appeal)
+        with open(config.AUDIT_LOG_PATH, "w", encoding="utf-8") as fh:
+            json.dump(log, fh, indent=2, ensure_ascii=False)
+        return True

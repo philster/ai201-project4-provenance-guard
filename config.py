@@ -69,7 +69,12 @@ ATTR_HUMAN = "likely_human"
 ATTR_UNCERTAIN = "uncertain"
 
 # --- Rate limiting (planning.md cross-cutting) ---
-SUBMIT_RATE_LIMIT = "10 per minute"
+# 10/min is generous for a human creator submitting pieces one at a time, but
+# throttles scripted abuse and bounds Groq API cost (the expensive path). The
+# 100/day ceiling stops a slow-drip script from running up cost under the minute
+# limit. Reasoning is documented in the README.
+SUBMIT_RATE_LIMIT = "10 per minute;100 per day"
+RATELIMIT_STORAGE_URI = "memory://"
 
 # --- Storage ---
 AUDIT_LOG_PATH = os.path.join(os.path.dirname(__file__), "data", "audit_log.json")
